@@ -1,0 +1,235 @@
+/* ══════════════════════════════════════════════════════════════════
+   Speak2Order – Premium Login Page CSS
+   Glassmorphism · Animated particles · Dark/Light theme
+══════════════════════════════════════════════════════════════════ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:       #08090f;
+  --glass:    rgba(255,255,255,0.06);
+  --glass2:   rgba(255,255,255,0.10);
+  --border:   rgba(255,255,255,0.12);
+  --accent:   #7c6bff;
+  --accent2:  #a78bfa;
+  --green:    #34d399;
+  --text:     #e2e8f0;
+  --muted:    #94a3b8;
+  --radius:   20px;
+  --shadow:   0 25px 80px rgba(0,0,0,0.6);
+  --font:     'Inter', system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Animated background orbs ── */
+.bg-wrap {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+}
+.orb {
+  position: absolute; border-radius: 50%;
+  filter: blur(120px); opacity: .18;
+  animation: drift 20s ease-in-out infinite alternate;
+}
+.orb1 { width: 600px; height: 600px; background: #7c6bff; top: -200px; left: -150px; }
+.orb2 { width: 450px; height: 450px; background: #34d399; bottom: -150px; right: -100px; animation-duration: 17s; }
+.orb3 { width: 350px; height: 350px; background: #a78bfa; top: 40%; left: 55%; animation-duration: 25s; }
+@keyframes drift {
+  from { transform: translate(0,0) scale(1); }
+  to   { transform: translate(60px, 80px) scale(1.1); }
+}
+
+/* ── Floating food particles ── */
+.particles { position: fixed; inset: 0; z-index: 1; pointer-events: none; }
+.particle {
+  position: absolute; font-size: 1.4rem; opacity: 0;
+  animation: float-up linear infinite;
+  user-select: none;
+}
+@keyframes float-up {
+  0%   { opacity: 0; transform: translateY(0) rotate(0deg) scale(0.8); }
+  10%  { opacity: 0.4; }
+  90%  { opacity: 0.2; }
+  100% { opacity: 0; transform: translateY(-100vh) rotate(360deg) scale(1.1); }
+}
+
+/* ── Login wrapper ── */
+.login-wrap {
+  position: relative; z-index: 10;
+  width: 100%; min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+/* ── Login card ── */
+.login-card.glass {
+  width: 100%; max-width: 480px;
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  backdrop-filter: blur(32px);
+  box-shadow: var(--shadow), 0 0 0 1px rgba(124,107,255,0.06);
+  padding: 44px 40px 36px;
+  animation: card-in 0.5s cubic-bezier(0.34,1.56,0.64,1) both;
+}
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(30px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ── Brand ── */
+.brand {
+  display: flex; align-items: center; gap: 16px; margin-bottom: 24px;
+}
+.brand-icon {
+  width: 62px; height: 62px; border-radius: 18px;
+  background: linear-gradient(135deg, #1e1b4b, #312e81);
+  border: 1px solid rgba(124,107,255,0.4);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2rem;
+  box-shadow: 0 0 30px rgba(124,107,255,0.4);
+  animation: icon-pulse 3s ease-in-out infinite;
+  flex-shrink: 0;
+}
+@keyframes icon-pulse {
+  0%, 100% { box-shadow: 0 0 30px rgba(124,107,255,0.4); }
+  50%       { box-shadow: 0 0 50px rgba(124,107,255,0.7); }
+}
+.brand-name {
+  font-size: 1.9rem; font-weight: 900; letter-spacing: -.5px; line-height: 1.1;
+}
+.accent { color: var(--accent); }
+.brand-tagline { font-size: .78rem; color: var(--muted); margin-top: 3px; }
+
+/* ── Feature row ── */
+.feature-row {
+  display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 28px;
+}
+.feat-badge {
+  padding: 4px 12px; border-radius: 20px; font-size: .72rem; font-weight: 600;
+  background: rgba(124,107,255,0.12); border: 1px solid rgba(124,107,255,0.25);
+  color: var(--accent2);
+}
+
+/* ── Fields ── */
+.field-group { margin-bottom: 20px; }
+.field-label {
+  display: block; font-size: .78rem; font-weight: 600; color: var(--muted);
+  text-transform: uppercase; letter-spacing: .04em; margin-bottom: 8px;
+}
+.field-wrap {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--glass2); border: 1px solid var(--border);
+  border-radius: 12px; padding: 0 14px; transition: border-color .2s, box-shadow .2s;
+}
+.field-wrap:focus-within {
+  border-color: var(--accent); box-shadow: 0 0 0 3px rgba(124,107,255,0.15);
+}
+.field-icon { font-size: 1.1rem; flex-shrink: 0; }
+.field-input {
+  flex: 1; background: transparent; border: none; outline: none;
+  padding: 13px 0; color: var(--text); font-family: var(--font);
+  font-size: .95rem; font-weight: 500;
+}
+.field-input::placeholder { color: var(--muted); }
+.field-select {
+  flex: 1; background: transparent; border: none; outline: none;
+  padding: 13px 0; color: var(--text); font-family: var(--font);
+  font-size: .9rem; cursor: pointer;
+  appearance: none;
+}
+.field-select option { background: #1a1a2e; color: var(--text); }
+
+/* ── Role cards ── */
+.role-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+}
+.role-card {
+  position: relative; padding: 16px 14px; border-radius: 14px;
+  background: var(--glass2); border: 1.5px solid var(--border);
+  cursor: pointer; text-align: center; transition: all .25s;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+}
+.role-card:hover { border-color: var(--accent); background: rgba(124,107,255,0.09); }
+.role-card.active {
+  border-color: var(--accent);
+  background: rgba(124,107,255,0.14);
+  box-shadow: 0 0 20px rgba(124,107,255,0.15), inset 0 0 20px rgba(124,107,255,0.05);
+}
+.role-icon-wrap {
+  width: 48px; height: 48px; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem; margin-bottom: 2px;
+}
+.user-icon { background: rgba(96,165,250,0.15); border: 1px solid rgba(96,165,250,0.25); }
+.rest-icon { background: rgba(52,211,153,0.15); border: 1px solid rgba(52,211,153,0.25); }
+.role-name { font-size: .9rem; font-weight: 700; }
+.role-desc { font-size: .72rem; color: var(--muted); line-height: 1.3; }
+.role-check {
+  position: absolute; top: 8px; right: 10px;
+  font-size: .75rem; color: var(--accent2); opacity: 0;
+  transition: opacity .2s;
+}
+.role-card.active .role-check { opacity: 1; }
+
+/* ── Language pills ── */
+.lang-grid { display: flex; gap: 8px; flex-wrap: wrap; }
+.lang-pill {
+  flex: 1; min-width: 90px; padding: 10px 14px;
+  background: var(--glass2); border: 1.5px solid var(--border);
+  border-radius: 10px; color: var(--muted); font-family: var(--font);
+  font-size: .82rem; font-weight: 600; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  transition: all .2s;
+}
+.lang-pill:hover { border-color: var(--accent); color: var(--text); }
+.lang-pill.active {
+  border-color: var(--accent); background: rgba(124,107,255,0.15);
+  color: var(--text);
+}
+.lang-flag { font-size: 1rem; }
+
+/* ── Login button ── */
+.login-btn {
+  position: relative; width: 100%; margin-top: 8px; padding: 16px;
+  background: linear-gradient(135deg, var(--accent), #7c3aed);
+  border: none; border-radius: 13px; color: #fff;
+  font-family: var(--font); font-size: 1rem; font-weight: 700;
+  cursor: pointer; letter-spacing: .02em;
+  transition: opacity .2s, transform .15s;
+  overflow: hidden; min-height: 54px;
+}
+.login-btn:hover { opacity: .9; transform: translateY(-1px); }
+.login-btn:active { transform: translateY(0); }
+.btn-glow {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent);
+  pointer-events: none;
+}
+
+/* ── Accessibility note ── */
+.a11y-note {
+  margin-top: 20px; text-align: center; font-size: .72rem;
+  color: var(--muted); line-height: 1.5;
+}
+
+/* ── Mobile ── */
+@media (max-width: 520px) {
+  .login-card.glass { padding: 32px 22px 28px; }
+  .role-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .brand-name { font-size: 1.6rem; }
+}
+@media (max-width: 360px) {
+  .lang-grid { flex-direction: column; }
+}

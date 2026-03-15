@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Speak2Order – Login</title>
+  <meta name="description" content="Login to Speak2Order - AI Voice Order Management System. Voice-first food ordering powered by AI."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/static/css/login.css"/>
+</head>
+<body>
+
+<!-- Animated background -->
+<div class="bg-wrap">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+</div>
+<!-- Floating food particles -->
+<div class="particles" id="particles"></div>
+
+<div class="login-wrap">
+  <div class="login-card glass">
+
+    <!-- Logo / Brand -->
+    <div class="brand">
+      <div class="brand-icon" id="brandIcon">🎙️</div>
+      <div class="brand-text">
+        <h1 class="brand-name">Speak<span class="accent">2</span>Order</h1>
+        <p class="brand-tagline">AI Voice Order Management System</p>
+      </div>
+    </div>
+
+    <!-- Feature badges -->
+    <div class="feature-row">
+      <span class="feat-badge">🎤 Voice-First</span>
+      <span class="feat-badge">🤖 AI Powered</span>
+      <span-class="feat-badge">♿ Accessible</span>
+    </div>
+
+    <!-- Name input -->
+    <div class="field-group">
+      <label class="field-label" for="nameInput">Your Name</label>
+      <div class="field-wrap">
+        <span class="field-icon">👤</span>
+        <input id="nameInput" class="field-input" type="text"
+               placeholder="Enter your name…" autocomplete="off" autofocus
+               aria-label="Enter your name to get started"/>
+      </div>
+    </div>
+
+    <!-- Role selection -->
+    <div class="field-group">
+      <label class="field-label">I am a…</label>
+      <div class="role-grid" id="roleCards" role="radiogroup" aria-label="Select your role">
+        <div class="role-card active" data-role="user" tabindex="0"
+             role="radio" aria-checked="true" aria-label="Customer – Order food using voice or text">
+          <div class="role-icon-wrap user-icon">👤</div>
+          <span class="role-name">Customer</span>
+          <span class="role-desc">Order food by voice or text</span>
+          <span class="role-check">✓</span>
+        </div>
+        <div class="role-card" data-role="restaurant" tabindex="0"
+             role="radio" aria-checked="false" aria-label="Restaurant – Manage orders and menu">
+          <div class="role-icon-wrap rest-icon">🍴</div>
+          <span class="role-name">Restaurant</span>
+          <span class="role-desc">Manage orders &amp; menu</span>
+          <span class="role-check">✓</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Restaurant selector (shown for restaurant role) -->
+    <div class="field-group" id="restGroup" style="display:none">
+      <label class="field-label" for="restSelect">Select Your Restaurant</label>
+      <div class="field-wrap">
+        <span class="field-icon">🏪</span>
+        <select id="restSelect" class="field-select" aria-label="Select restaurant">
+          <option value="">Loading restaurants…</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Language selection -->
+    <div class="field-group">
+      <label class="field-label">Preferred Language</label>
+      <div class="lang-grid" id="langPills" role="group" aria-label="Select language">
+        <button class="lang-pill active" data-lang="en" aria-pressed="true">
+          <span class="lang-flag">🌐</span>
+          <span>English</span>
+        </button>
+        <button class="lang-pill" data-lang="te" aria-pressed="false">
+          <span class="lang-flag">🇮🇳</span>
+          <span>తెలుగు</span>
+        </button>
+        <button class="lang-pill" data-lang="kn" aria-pressed="false">
+          <span class="lang-flag">🇮🇳</span>
+          <span>ಕನ್ನಡ</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Login button -->
+    <button id="loginBtn" class="login-btn" aria-label="Login and start ordering">
+      <span id="loginBtnText">Get Started →</span>
+      <div class="btn-glow"></div>
+    </button>
+
+    <!-- Accessibility note -->
+    <p class="a11y-note" role="note">
+      ♿ Voice-first design · Accessible for all users · Supports paralysis-friendly interaction
+    </p>
+  </div>
+</div>
+
+<script src="/static/js/login.js"></script>
+</body>
+</html>
